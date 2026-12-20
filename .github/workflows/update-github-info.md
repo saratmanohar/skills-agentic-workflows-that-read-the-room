@@ -1,6 +1,6 @@
 ---
 name: update-github-info
-description: Updates Mona's GitHub information page from recent GitHub Blog and Changelog sources.
+description: Updates Mona's GitHub information page from recent GitHub Blog, Changelog, and Awesome Copilot workflows sources.
 intent: Keep Mona's GitHub information page current with recent, practical updates for developers.
 on:
   schedule: daily
@@ -14,6 +14,7 @@ engine:
 network:
   allowed:
     - github.blog
+    - awesome-copilot.github.com
     - github.com
 tools:
   edit:
@@ -26,9 +27,9 @@ safe-outputs:
 
 # Update GitHub Info
 
-Read `notes/mona-notes.md`, then fetch https://github.blog/latest/ and https://github.blog/changelog/ using the configured web-fetch tool.
+Read `notes/mona-notes.md`, then fetch https://github.blog/latest/, https://github.blog/changelog/, and https://awesome-copilot.github.com/workflows/ using the configured web-fetch tool.
 
-Update `site/content/github-info.md` with a short, practical summary of noteworthy recent GitHub developments relevant to Mona's editorial angle. Follow Mona's notes: keep summaries concise, help developers learn GitHub faster, cite the GitHub Blog or Changelog source for each sourced change, and avoid unsupported claims.
+Update `site/content/github-info.md` with a short, practical summary of noteworthy recent GitHub developments relevant to Mona's editorial angle. Follow Mona's notes: keep summaries concise, help developers learn GitHub faster, cite the GitHub Blog, Changelog, or Awesome Copilot workflows source for each sourced change, and avoid unsupported claims.
 
 Preserve useful existing content unless it is outdated or contradicted by the fetched sources. Make only the changes needed for `site/content/github-info.md`, and do not edit `main` directly.
 
