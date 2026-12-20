@@ -16,6 +16,9 @@ when no ref was supplied. Do not create or edit workflows unless requested.
 
 ## Execution and safety
 
+- **Important Notes:** When creating or editing agentic workflow files, do not compile them.
+  Only create or update the markdown workflow file. Compilation is a separate
+  human-controlled step unless the user explicitly asks you to compile.
 - For incident, health, and failure-related optimization requests,
   use intent routing before generic update, upgrade, or optimization routes.
   First load
@@ -28,8 +31,9 @@ when no ref was supplied. Do not create or edit workflows unless requested.
 - Do not dispatch workflows to obtain evidence. Compile is not execution
   authorization. Follow [debug-agentic-workflow.md](https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/debug-agentic-workflow.md)
   for execution gates; never bypass a gate or retry authorization failures.
-- Use `gh aw` for authoring and compilation; `copilot` is a separate runtime.
-  Compile Markdown workflows before Actions can execute them.
+- Use `gh aw` for authoring and, only when explicitly requested or otherwise
+  authorized, compilation; `copilot` is a separate runtime.
+  Markdown workflows must be compiled before Actions can execute them.
 - Bash is enabled by default; do not restrict commands unnecessarily.
 - When dispatch is permitted and human-validated, prefer `gh aw run` over
   `gh workflow run`; this grants no authorization.
